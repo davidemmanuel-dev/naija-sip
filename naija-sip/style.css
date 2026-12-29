@@ -212,3 +212,27 @@ button.chosen { background: rgba(255, 255, 255, 0.25); transform: scale(1.1); }
   .piece { width: calc(var(--size) * 0.6); height: calc(var(--size) * 0.6); }
   button img { display: block; margin: 0 auto 2px; width: 34px; height: 34px; }
 }
+
+/* ---------- fixes ---------- */
+
+/* a bigger glass */
+.photo { height: 40vh; margin-top: -14vh; }
+
+@media (min-width: 601px) {
+  header { padding: 14px; }
+  h1 { font-size: min(42vw, 36vh); }
+  .photo { height: 44vh; margin-top: -15vh; }
+  nav { margin-top: 16px; }
+}
+
+/* phone turned sideways: make everything smaller so the buttons fit */
+@media (orientation: landscape) and (max-height: 500px) {
+  header { padding: 6px; font-size: 14px; }
+  h1 { font-size: 30vh; }
+  .photo { height: 38vh; margin-top: -12vh; }
+  p { font-size: 16px; margin: 4px 0; }
+  nav { margin-top: 4px; }
+  button { font-size: 14px; padding: 8px 16px; margin: 2px; }
+  button img { display: inline; width: 24px; height: 24px; margin: -4px 6px -4px -6px; }
+  .piece { width: calc(var(--size) * 0.6); height: calc(var(--size) * 0.6); }
+}
