@@ -38,6 +38,8 @@ function showDrink(number) {
     { y: 30, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.6, delay: 0.2 },
   );
+  document.querySelector("h1").style.fontSize =
+    "min(" + 170 / drink.name.length + "vw, 48vh)";
   gsap.fromTo(
     ".drink",
     { height: "0%" },
