@@ -2,6 +2,7 @@
 const drinks = [
   {
     name: "Zobo",
+    vessel: "glass", // NEW
     line: "Sharp, spicy and deep red.",
     bg: "#6d0c27",
     liquid: "#e3184e",
@@ -9,6 +10,7 @@ const drinks = [
   },
   {
     name: "Chapman",
+    vessel: "glass", // NEW
     line: "The party drink, bright with citrus.",
     bg: "#a82d06",
     liquid: "#ff6b35",
@@ -16,6 +18,7 @@ const drinks = [
   },
   {
     name: "Kunu",
+    vessel: "bottle", // NEW
     line: "Cool millet with a ginger kick.",
     bg: "#f0dfb4",
     liquid: "#cf9f50",
@@ -23,6 +26,7 @@ const drinks = [
   },
   {
     name: "Tigernut",
+    vessel: "bottle", // NEW
     line: "Creamy, nutty and naturally sweet.",
     bg: "#d3ad7d",
     liquid: "#f7ead0",
@@ -46,6 +50,14 @@ function showDrink(number) {
   document.body.style.color = drink.text;
   document.querySelector(".drink").style.background = drink.liquid;
   document.querySelector(".glass").style.borderColor = drink.text;
+
+  // NEW: colour the neck and cap, and switch between glass and bottle
+  document.querySelector(".neck").style.borderColor = drink.text;
+  document.querySelector(".neck").style.color = drink.liquid;
+  document
+    .querySelector(".vessel")
+    .classList.toggle("bottle", drink.vessel === "bottle");
+
   document
     .querySelectorAll(".leaf")
     .forEach((leaf) => (leaf.innerHTML = art[number]));
@@ -75,7 +87,7 @@ function showDrink(number) {
     { height: "80%", duration: 1.2, ease: "power2.out" },
   );
   gsap.fromTo(
-    ".glass",
+    ".vessel", // CHANGED from ".glass"
     { rotation: -10 },
     { rotation: 0, duration: 1, ease: "elastic.out(1, 0.4)" },
   );

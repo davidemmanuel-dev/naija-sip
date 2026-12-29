@@ -173,3 +173,84 @@ main {
     height: 40px;
   }
 }
+@media (min-width: 601px) {
+  h1 {
+    font-size: min(42vw, 40vh);
+  }
+
+  .glass {
+    height: 28vh;
+  }
+}
+@media (min-width: 601px) {
+  h1 {
+    font-size: min(42vw, 40vh);
+  }
+  .glass {
+    height: 28vh;
+  }
+}
+
+/* holds the neck and the glass together */
+.vessel {
+  position: relative;
+  z-index: 1;
+  width: max-content;
+  margin: -10vh auto 0;
+}
+.vessel .glass {
+  margin: 0 auto;
+}
+
+/* the neck is hidden unless it's a bottle */
+.neck {
+  display: none;
+}
+
+.bottle .neck {
+  display: block;
+  position: relative;
+  width: 64px;
+  height: 6vh;
+  margin: 16px auto -3px;
+  border: 3px solid;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+}
+
+/* the cap */
+.bottle .neck::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: -7px;
+  right: -7px;
+  height: 16px;
+  border-radius: 5px;
+  background: currentColor;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+}
+
+/* round shoulders */
+.bottle .glass {
+  width: 170px;
+  height: 22vh;
+  border-radius: 70px 70px 28px 28px;
+}
+
+/* smaller on phones */
+@media (max-width: 600px) {
+  .vessel {
+    margin-top: -20px;
+  }
+  .bottle .neck {
+    width: 48px;
+    height: 36px;
+  }
+  .bottle .glass {
+    width: 140px;
+    height: 170px;
+  }
+}
