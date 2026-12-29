@@ -31,6 +31,7 @@ const drinks = [
 
 function showDrink(number) {
   const drink = drinks[number];
+  current = number;
 
   gsap.fromTo("h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
   gsap.fromTo(
@@ -67,4 +68,27 @@ gsap.to(".leaf", {
   duration: 3,
   ease: "sine.inOut",
   stagger: { each: 0.4, repeat: -1, yoyo: true },
+});
+var current = 0;
+var busy = false;
+
+function change(step) {
+  if (busy) return;
+  busy = true;
+
+  showDrink((current + step + drinks.length) % drinks.length);
+
+  gsap.delayedCall(1.2, () => (busy = false));
+}
+
+gsap.registerPlugin(Observer);
+
+Observer.create({
+  type: "wheel,touch",
+  wheelSpeed: -1,
+  tolerance: 10,
+  preventDefault: true,
+  ignore: "button",
+  onUp: () => change(1),
+  onDown: () => change(-1),
 });
