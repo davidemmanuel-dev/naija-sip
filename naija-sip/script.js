@@ -46,7 +46,20 @@ function showDrink(number) {
   document.body.style.color = drink.text;
   document.querySelector(".drink").style.background = drink.liquid;
   document.querySelector(".glass").style.borderColor = drink.text;
-  gsap.set(".leaf", { background: drink.liquid });
+  document
+    .querySelectorAll(".leaf")
+    .forEach((leaf) => (leaf.innerHTML = art[number]));
+  gsap.fromTo(
+    ".leaf svg",
+    { scale: 0, rotation: -90 },
+    {
+      scale: 1,
+      rotation: 0,
+      duration: 0.7,
+      ease: "back.out(2)",
+      stagger: 0.08,
+    },
+  );
   fitName();
 
   // animate
