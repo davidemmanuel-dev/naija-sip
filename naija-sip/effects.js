@@ -150,15 +150,45 @@ document.querySelectorAll("nav button").forEach((button) => {
   button.innerHTML = '<img src="' + name + '.webp" alt="" />' + button.textContent;
 });
 
-// 12. Every time a drink is shown, run our effects too
+// 12. Changing drinks: first the old one leaves, then the new one arrives
 const plainShowDrink = showDrink;
+let latest = 0; // counts taps, so only the last tap wins
+let firstTime = true;
 showDrink = function (number) {
-  plainShowDrink(number);
-  scatter(number);
-  bounceName();
+  const myTurn = ++latest;
+
+  // light up the tapped button straight away
   document.querySelectorAll("nav button").forEach((button, i) => {
     button.classList.toggle("chosen", i === number);
   });
+
+  function arrive() {
+    if (myTurn !== latest) return; // another button was tapped meanwhile
+    plainShowDrink(number);
+    scatter(number);
+    bounceName();
+  }
+
+  // the very first drink has nothing to say goodbye to
+  if (firstTime) {
+    firstTime = false;
+    arrive();
+    return;
+  }
+
+  // get the new glass picture ready while the old one leaves
+  const next = new Image();
+  next.src = drinks[number].name.toLowerCase() + ".webp";
+  const pictureReady = next.decode().catch(() => {});
+
+  const leaving = gsap
+    .timeline()
+    .to(".photo", { x: -90, rotation: -8, opacity: 0, duration: 0.3, ease: "power2.in", overwrite: "auto" }, 0)
+    .to(["h1", "main p", ".wave"], { opacity: 0, duration: 0.25, ease: "power1.in", overwrite: "auto" }, 0)
+    .to(pieces.map((piece) => piece.img), { scale: 0, duration: 0.3, ease: "power2.in", overwrite: true }, 0);
+
+  // wait for both, then bring in the new drink
+  Promise.all([leaving.then(), pictureReady]).then(arrive);
 };
 
 // 13. Opening title, then show the first drink
