@@ -1,5 +1,8 @@
 // EFFECTS: real ingredients, bubbles, bouncing letters, intro
 
+// 0. Calm mode: true if this phone or computer is set to "reduce motion"
+const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 // 1. A kunu (millet) seed, drawn because we have no photo of one
 const millet =
   "data:image/svg+xml," +
@@ -74,6 +77,7 @@ function scatter(number) {
 
 // 6. Keep them floating, each at its own speed
 pieces.forEach(({ box }) => {
+  if (calm) return;
   gsap.to(box, {
     y: gsap.utils.random(-28, 28),
     x: gsap.utils.random(-12, 12),
@@ -87,6 +91,7 @@ pieces.forEach(({ box }) => {
 
 // 7. Move with the mouse: close pieces move more, so it feels deep
 window.addEventListener("pointermove", (event) => {
+  if (calm) return;
   const dx = event.clientX / window.innerWidth - 0.5;
   const dy = event.clientY / window.innerHeight - 0.5;
   pieces.forEach(({ box, depth }) => {
@@ -100,7 +105,7 @@ window.addEventListener("pointermove", (event) => {
 });
 
 // 8. Bubbles that rise up the screen
-for (let i = 0; i < 18; i++) {
+for (let i = 0; i < (calm ? 0 : 18); i++) {
   const bubble = document.createElement("span");
   bubble.className = "bubble";
   const size = gsap.utils.random(5, 14);
@@ -123,8 +128,13 @@ for (let i = 0; i < 18; i++) {
 // 9. Make the drink name jump in one letter at a time
 function bounceName() {
   const title = document.querySelector("h1");
-  const letters = title.textContent.split("");
-  title.innerHTML = letters.map((l) => "<span>" + l + "</span>").join("");
+  const word = title.textContent;
+  // screen readers hear the whole word, not one letter at a time
+  title.setAttribute("aria-label", word);
+  title.innerHTML = word
+    .split("")
+    .map((l) => '<span aria-hidden="true">' + l + "</span>")
+    .join("");
   fitName();
   gsap.from("h1 span", {
     yPercent: 60,
@@ -137,7 +147,9 @@ function bounceName() {
 }
 
 // 10. The glass gently bobs up and down
-gsap.to(".photo", { y: -14, duration: 2.2, ease: "sine.inOut", repeat: -1, yoyo: true });
+if (!calm) {
+  gsap.to(".photo", { y: -14, duration: 2.2, ease: "sine.inOut", repeat: -1, yoyo: true });
+}
 
 // 11. Put a small picture on each button
 document.querySelectorAll("nav button").forEach((button) => {
@@ -162,10 +174,35 @@ intro.className = "intro";
 intro.innerHTML = "<strong>NAIJA SIP</strong><span>Every sip, a different taste</span>";
 document.body.appendChild(intro);
 
-gsap
+const opening = gsap
   .timeline()
   .from(".intro strong", { scale: 2.2, opacity: 0, duration: 0.8, ease: "expo.out" })
   .from(".intro span", { y: 20, opacity: 0, duration: 0.5 }, "-=0.3")
   .to(".intro", { yPercent: -100, duration: 0.7, ease: "power3.inOut", delay: 0.6 })
   .call(() => showDrink(current), null, "-=0.4")
   .call(() => intro.remove());
+
+// 14. A tap or key press skips the opening title
+intro.addEventListener("click", () => opening.progress(1));
+window.addEventListener("keydown", () => {
+  if (intro.isConnected) opening.progress(1);
+});
+
+// 15. Left and right arrow keys change the drink
+window.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowRight") change(1);
+  if (event.key === "ArrowLeft") change(-1);
+});
+
+// 16. Download all the pictures early, so there is no waiting later
+ingredients
+  .flat()
+  .concat(drinks.map((d) => d.name.toLowerCase() + ".webp"))
+  .concat("splash-red.webp", "splash-cream.webp")
+  .forEach((file) => (new Image().src = file));
+
+// 17. In calm mode, skip the opening and make changes almost instant
+if (calm) {
+  opening.progress(1);
+  gsap.globalTimeline.timeScale(100);
+}
