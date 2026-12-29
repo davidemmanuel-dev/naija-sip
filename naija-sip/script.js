@@ -2,34 +2,26 @@
 const drinks = [
   {
     name: "Zobo",
-    vessel: "glass", // NEW
     line: "Sharp, spicy and deep red.",
     bg: "#6d0c27",
-    liquid: "#e3184e",
     text: "#fff3f5",
   },
   {
     name: "Chapman",
-    vessel: "glass", // NEW
     line: "The party drink, bright with citrus.",
     bg: "#a82d06",
-    liquid: "#ff6b35",
     text: "#fff6ee",
   },
   {
     name: "Kunu",
-    vessel: "bottle", // NEW
     line: "Cool millet with a ginger kick.",
     bg: "#f0dfb4",
-    liquid: "#cf9f50",
     text: "#38280a",
   },
   {
     name: "Tigernut",
-    vessel: "bottle", // NEW
     line: "Creamy, nutty and naturally sweet.",
     bg: "#d3ad7d",
-    liquid: "#f7ead0",
     text: "#2b1707",
   },
 ];
@@ -66,6 +58,16 @@ function showDrink(number) {
   const photo = document.querySelector(".photo");
   photo.src = drink.name.toLowerCase() + ".webp";
   photo.alt = "Glass of " + drink.name;
+
+  // change the splash behind the glass
+  const wave = document.querySelector(".wave");
+  const creamy = drink.name === "Kunu" || drink.name === "Tigernut";
+  wave.src = creamy ? "splash-cream.webp" : "splash-red.webp";
+  gsap.fromTo(
+    wave,
+    { scale: 0.3, rotation: -25, opacity: 0 },
+    { scale: 1, rotation: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
+  );
 
   document
     .querySelectorAll(".leaf")
