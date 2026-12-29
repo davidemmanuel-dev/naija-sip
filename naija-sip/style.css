@@ -264,3 +264,15 @@ main {
 body {
   transition: color 0.3s;
 }
+
+/* the drink picture */
+.photo {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 30vh;
+  max-width: 80vw;
+  object-fit: contain;
+  margin: -10vh auto 0;
+  filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.45));
+}
