@@ -139,3 +139,76 @@ button {
     height: 40px;
   }
 }
+
+/* ---------- effects ---------- */
+
+/* the drawn flowers and slices are not needed any more */
+.leaf { display: none; }
+
+/* glass size */
+.photo { height: 36vh; margin-top: -13vh; }
+
+/* the layer that holds the ingredients and bubbles */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.piece { position: absolute; width: var(--size); height: var(--size); }
+.piece img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.35));
+}
+.depth-0 img { filter: blur(3px); opacity: 0.75; }
+.bubble {
+  position: absolute;
+  bottom: -20px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+/* letters of the drink name */
+h1 span { display: inline-block; }
+
+/* buttons */
+nav { position: relative; z-index: 2; }
+button img {
+  pointer-events: none;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin: -6px 6px -6px -8px;
+}
+button.chosen { background: rgba(255, 255, 255, 0.25); transform: scale(1.1); }
+
+/* opening title */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #3d0614;
+  color: #fff3f5;
+}
+.intro strong {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: 18vw;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.intro span { font-size: 20px; }
+
+@media (max-width: 600px) {
+  .piece { width: calc(var(--size) * 0.6); height: calc(var(--size) * 0.6); }
+  button img { display: block; margin: 0 auto 2px; width: 34px; height: 34px; }
+}
