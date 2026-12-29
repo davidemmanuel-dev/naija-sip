@@ -3,22 +3,11 @@
 // 0. Calm mode: true if this phone or computer is set to "reduce motion"
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 1. A kunu (millet) seed, drawn because we have no photo of one
-const millet =
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' +
-      '<radialGradient id="g" cx=".35" cy=".3" r=".8">' +
-      '<stop offset="0" stop-color="#e8d9b5"/><stop offset=".55" stop-color="#a8895c"/>' +
-      '<stop offset="1" stop-color="#5c4526"/></radialGradient>' +
-      '<ellipse cx="20" cy="20" rx="18" ry="15" fill="url(#g)"/></svg>',
-  );
-
 // 2. Which pictures belong to which drink (same order as the drinks list)
 const ingredients = [
   ["pod-1.webp", "pod-2.webp", "leaf.webp", "pod-3.webp"], // Zobo
-  ["lime.webp", "cucumber.webp"], // Chapman
-  ["ginger.webp", millet, millet], // Kunu
+  ["lime.webp", "orange.webp", "cucumber.webp", "mint.webp"], // Chapman
+  ["millet.webp", "ginger.webp", "clove.webp"], // Kunu
   ["nut-1.webp", "nut-2.webp", "nut-3.webp", "nut-4.webp"], // Tigernut
 ];
 
