@@ -41,7 +41,7 @@ var busy = false; // true while a drink is changing
 // 3. Show one drink
 function showDrink(number) {
   const drink = drinks[number];
-  const old = drinks[current]; // NEW
+  const old = drinks[current];
   current = number;
 
   // change the words and colours
@@ -61,15 +61,11 @@ function showDrink(number) {
     },
   );
   document.body.style.color = drink.text;
-  document.querySelector(".drink").style.background = drink.liquid;
-  document.querySelector(".glass").style.borderColor = drink.text;
 
-  // NEW: colour the neck and cap, and switch between glass and bottle
-  document.querySelector(".neck").style.borderColor = drink.text;
-  document.querySelector(".neck").style.color = drink.liquid;
-  document
-    .querySelector(".vessel")
-    .classList.toggle("bottle", drink.vessel === "bottle");
+  // change the drink picture
+  const photo = document.querySelector(".photo");
+  photo.src = drink.name.toLowerCase() + ".webp";
+  photo.alt = "Glass of " + drink.name;
 
   document
     .querySelectorAll(".leaf")
@@ -95,14 +91,9 @@ function showDrink(number) {
     { y: 0, opacity: 1, duration: 0.6, delay: 0.2 },
   );
   gsap.fromTo(
-    ".drink",
-    { height: "0%" },
-    { height: "80%", duration: 1.2, ease: "power2.out" },
-  );
-  gsap.fromTo(
-    ".vessel", // CHANGED from ".glass"
-    { rotation: -10 },
-    { rotation: 0, duration: 1, ease: "elastic.out(1, 0.4)" },
+    ".photo",
+    { x: 120, rotation: 12, opacity: 0 },
+    { x: 0, rotation: 0, opacity: 1, duration: 0.9, ease: "back.out(1.4)" },
   );
 }
 
