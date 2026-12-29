@@ -136,3 +136,21 @@ main {
 h1 {
   white-space: nowrap;
 }
+main {
+  overflow-x: clip;
+}
+
+@media (max-width: 600px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100dvh;
+  }
+
+  button {
+    font-size: 14px;
+    padding: 9px 12px;
+    margin: 3px;
+  }
+}

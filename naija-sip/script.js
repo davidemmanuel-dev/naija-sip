@@ -71,7 +71,7 @@ function showDrink(number) {
 // 4. Squeeze long names so they fit the screen
 function fitName() {
   const title = document.querySelector("h1");
-  const space = window.innerWidth * 0.92;
+  const space = document.documentElement.clientWidth * 0.92;
   const squeeze = Math.min(1, space / title.offsetWidth);
   gsap.set(title, { scaleX: squeeze });
 }
