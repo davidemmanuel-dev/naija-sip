@@ -254,3 +254,13 @@ main {
     height: 170px;
   }
 }
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body {
+  transition: color 0.3s;
+}

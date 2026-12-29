@@ -41,12 +41,25 @@ var busy = false; // true while a drink is changing
 // 3. Show one drink
 function showDrink(number) {
   const drink = drinks[number];
+  const old = drinks[current]; // NEW
   current = number;
 
   // change the words and colours
   document.querySelector("h1").textContent = drink.name;
   document.querySelector("p").textContent = drink.line;
-  document.body.style.background = drink.bg;
+  document.body.style.background = old.bg;
+  const splash = document.querySelector(".splash");
+  splash.style.background = drink.bg;
+  gsap.fromTo(
+    splash,
+    { clipPath: "circle(0% at 50% 55%)" },
+    {
+      clipPath: "circle(90% at 50% 55%)",
+      duration: 0.8,
+      ease: "power2.inOut",
+      overwrite: true,
+    },
+  );
   document.body.style.color = drink.text;
   document.querySelector(".drink").style.background = drink.liquid;
   document.querySelector(".glass").style.borderColor = drink.text;
