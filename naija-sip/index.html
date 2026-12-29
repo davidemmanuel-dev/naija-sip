@@ -1,45 +1,309 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Naija Sip</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="splash"></div>
-    <div class="leaf" style="top: 15%; left: 10%"></div>
-    <div class="leaf" style="top: 45%; left: 18%"></div>
-    <div class="leaf" style="top: 90%; left: 9%"></div>
-    <div class="leaf" style="top: 12%; left: 82%"></div>
-    <div class="leaf" style="top: 50%; left: 76%"></div>
-    <div class="leaf" style="top: 92%; left: 87%"></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Emmanuel | Full-stack Developer</title>
+  <meta name="description" content="David Emmanuel, full-stack developer and AI automation builder in Ibadan, Nigeria. Open to remote roles, internships and freelance work. Projects: LeadMinder, UniCommand, Vero and Hop.">
+  <meta name="theme-color" content="#f3f0e8">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+  <link rel="canonical" href="https://davidemmanuel-dev.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="David Emmanuel">
+  <meta property="og:title" content="David Emmanuel | Full-stack Developer">
+  <meta property="og:description" content="Interfaces that look sharp and hold up under the hood. Full-stack developer and AI automation builder in Ibadan, Nigeria.">
+  <meta property="og:url" content="https://davidemmanuel-dev.vercel.app/">
+  <meta property="og:image" content="https://davidemmanuel-dev.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="David Emmanuel, Full-stack Developer | AI Automation">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="David Emmanuel | Full-stack Developer">
+  <meta name="twitter:description" content="Interfaces that look sharp and hold up under the hood. Full-stack developer and AI automation builder in Ibadan, Nigeria.">
+  <meta name="twitter:image" content="https://davidemmanuel-dev.vercel.app/og.png">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;800&family=Geist+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <header>NAIJA SIP</header>
-
-    <main>
-      <h1>Zobo</h1>
-      <div class="stage">
-        <img class="wave" src="splash-red.webp" alt="" />
-        <img class="photo" src="zobo.webp" alt="Glass of Zobo" />
-      </div>
-      <p>Sharp, spicy and deep red.</p>
-    </main>
-    <nav>
-      <button onclick="showDrink(0)">Zobo</button>
-      <button onclick="showDrink(1)">Chapman</button>
-      <button onclick="showDrink(2)">Kunu</button>
-      <button onclick="showDrink(3)">Tigernut</button>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="nav" data-xr="header.nav">
+    <a class="logo" href="#top" aria-label="Back to top"><span data-bind="domain">David Emmanuel</span><span class="dot">.</span></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#work">Projects</a><a href="#stack">Built with</a><a href="#contact">Contact</a><a href="/notes">Notes</a>
     </nav>
+    <div class="nav-tools">
+      <a class="pill cv-pill" href="/david-emmanuel-cv.pdf" download>Download CV</a>
+      <button class="pill theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark mode"><span class="moon" aria-hidden="true"></span></button>
+      <button class="pill" type="button" data-open-palette aria-label="Open command menu"><kbd>⌘K</kbd></button>
+      <button class="pill xr-toggle" type="button" aria-pressed="false" data-xray-toggle>
+        X-ray <span class="switch" aria-hidden="true"></span><kbd aria-hidden="true">X</kbd>
+      </button>
+    </div>
+  </header>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js"></script>
-    <script src="art.js"></script>
-    <script src="script.js"></script>
-        <script src="effects.js"></script>
-  </body>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-in" data-hero>
+        <p class="eyebrow" data-xr="p.eyebrow"><span class="live" aria-hidden="true"></span><span data-bind="eyebrow"><span class="nw">Full-stack Developer | AI Automation</span> · <span class="nw">Ibadan, Nigeria</span> · <span class="nw">Open to remote roles, internships &amp; freelance</span></span></p>
+        <h1 class="display" id="hero-title" data-xr="h1.display"><span class="line">I design it.</span><span class="line">Then I</span><span class="line">build <span class="accent">it.</span></span></h1>
+        <div class="hero-foot">
+          <p class="intro" data-xr="p.intro" data-bind="intro">Interfaces that look sharp and hold up under the hood. Switch on X-ray to see how this page is built.</p>
+          <div class="cta" data-xr="div.cta">
+            <a class="btn primary" href="#work">View Projects <span aria-hidden="true">↓</span></a>
+            <a class="btn ghost" href="/david-emmanuel-cv.pdf" download>Download CV</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+        </div>
+        <aside class="hud" aria-label="This page, measured live" data-xr="aside.hud">
+          <div class="hud-head"><span>This page · measured live</span><span class="hud-status" data-hud="status">● Measuring</span></div>
+          <dl class="hud-grid">
+            <div><dt>Load</dt><dd data-hud="load">—</dd></div>
+            <div><dt>Weight</dt><dd data-hud="weight">—</dd></div>
+            <div><dt>FPS</dt><dd data-hud="fps">—</dd></div>
+            <div><dt>Shift</dt><dd data-hud="cls">—</dd></div>
+          </dl>
+          <div class="hud-foot"><span>No framework · 0 trackers</span></div>
+        </aside>
+      </div>
+      <!-- the X-ray lens: a live copy of the hero in blueprint style, clipped to a circle -->
+      <div class="xr-layer" aria-hidden="true" inert></div>
+      <div class="xr-ring" aria-hidden="true"><span>⌖ X-ray · move me</span></div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="sec-head">
+        <h2 id="work-title" class="sec-title" data-xr="h2.sec-title">Selected<br>work<span class="dot">.</span></h2>
+        <p class="sec-lead">Pretty is half the job. Flip any project to <code>Logic</code> to see how it works, the trade-offs and the numbers behind it.</p>
+      </div>
+      <div class="wall-wrap">
+        <ul class="wall" data-list="wall"><!--pre--><li><a href="/work/hop" class="wall-card" draggable="false"><img src="img/hop.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Hop</b><small>Web app · Team project (3codedevs)</small></a></li><li><a href="/work/orbit" class="wall-card" draggable="false"><img src="img/orbit.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Orbit</b><small>3D web experience · Live</small></a></li><li><a href="https://naija-sip.vercel.app" target="_blank" rel="noopener" class="wall-card" draggable="false"><img src="img/naija-sip.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Naija Sip</b><small>Animated website · Live</small></a></li><li><a href="/work/leadminder" class="wall-card" draggable="false"><img src="img/leadminder.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>LeadMinder</b><small>Web app · Live</small></a></li><li><a href="/work/unicommand" class="wall-card" draggable="false"><img src="img/unicommand.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>UniCommand</b><small>Web app · Live</small></a></li><li><a href="/work/vero" class="wall-card" draggable="false"><img src="img/vero.webp" alt="" width="1232" height="600" loading="lazy" decoding="async" draggable="false"><b>Vero</b><small>AI assistant · Self-hosted</small></a></li><!--/pre--></ul>
+        <div class="wall-ctl"><button class="btn ghost" type="button" data-wall="-1" aria-label="Previous project">←</button><span>Drag the wall</span><button class="btn ghost" type="button" data-wall="1" aria-label="Next project">→</button></div>
+      </div>
+      <div class="projects" data-list="projects"><!--pre--><article class="card reveal" data-xr="article.card" aria-labelledby="p0">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="LeadMinder view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/leadminder.webp" alt="LeadMinder: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>Phone or computer</div><span class="wire"><span>HTTPS</span></span><div class="node"><b>Next.js 16</b>on Vercel</div><span class="wire"><span>row-level security</span></span><div class="node"><b>PostgreSQL</b>on Supabase</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Team access</b>roles checked in the database</div></div>
+        <div class="logic-foot"><p>Trade-off: access rules live in the database, not only in the app, so even a bug in the app can't show one business another's clients.</p><div><b>345 database checks in CI</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Web app · Live · 2026</p>
+        <p class="status" data-status="https://leadminder.com.ng"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p0">LeadMinder</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Small businesses sell in chats and calls, so it's easy to lose track of who is waiting for a price or a reply, and the sale goes quiet.</dd></div><div><dt>What I built</dt><dd>A phone-friendly app that keeps clients, deals and quotations together and shows who to follow up each day, late ones first, with ready-made WhatsApp messages and shared team access.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="links"><a class="link primary" href="/work/leadminder">Case study →</a><a class="link" href="https://leadminder.com.ng" target="_blank" rel="noopener">Live Demo ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p1">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="UniCommand view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/unicommand.webp" alt="UniCommand: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>Student</div><span class="wire"><span>HTTPS</span></span><div class="node"><b>Django 5.2</b>on Vercel</div><span class="wire"><span>restricted login</span></span><div class="node"><b>PostgreSQL 17</b>on Supabase</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>AI study tools</b>only after the student confirms</div></div>
+        <div class="logic-foot"><p>Trade-off: forced row-level security on every student table, so even a bug in the app can't show one student another's records.</p><div><b>1,000+ tests per release</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Web app · Live · 2026</p>
+        <p class="status" data-status="https://unicommand.com.ng"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p1">UniCommand</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Students work out their GPA by hand and track deadlines across WhatsApp groups and paper, which is slow and easy to get wrong.</dd></div><div><dt>What I built</dt><dd>A free website with a GPA and CGPA calculator, a target CGPA planner, deadlines, a study planner, and AI quizzes and flashcards from students' own notes, with every student table locked down by row-level security.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">Django</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">Vercel</span></div><div class="links"><a class="link primary" href="/work/unicommand">Case study →</a><a class="link" href="https://unicommand.com.ng" target="_blank" rel="noopener">Live Demo ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/university-command-center" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p2">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Vero view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/vero.webp" alt="Vero in the browser and on a phone" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Web app</b>Next.js · streaming</div><span class="wire"><span>SSE</span></span><div class="node"><b>API</b>FastAPI</div><span class="wire"><span>any model</span></span><div class="node"><b>Models</b>Claude or local models</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Tool approvals</b>Allow once, Deny or Always allow, all logged</div></div>
+        <div class="logic-foot"><p>Trade-off: any tool that changes data pauses for my approval, and web fetches are SSRF-checked, so the assistant can't act or reach my network on its own.</p><div><b>590+ backend tests · 32 browser suites</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">AI assistant · Self-hosted · 2026</p>
+        
+        <h3 id="p2">Vero</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Hosted AI assistants keep your chats and files on someone else's servers, and their tools can change things without asking.</dd></div><div><dt>What I built</dt><dd>A private assistant on my own server that I open on my PC or install on my phone: streaming chat, notes and reminders, document search with citations, and a memory it only keeps when I approve. Any tool that changes data waits for my OK.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">Next.js</span><span class="chip">FastAPI</span><span class="chip">Claude Agent SDK</span><span class="chip">SQLite</span></div><div class="links"><a class="link primary" href="/work/vero">Case study →</a><a class="link" href="https://github.com/davidemmanuel-dev/VERO" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p3">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Hop view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/hop.webp" alt="Hop: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>App</b>React · MapLibre</div><span class="wire"><span>fetch</span></span><div class="node"><b>API</b>Vercel functions</div><span class="wire"><span>2.5s timeout</span></span><div class="node"><b>Traffic</b>Live or own Lagos model</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Rerouting</b>jam ahead → change at the last stop</div></div>
+        <div class="logic-foot"><p>Trade-off: if live traffic fails or takes over 2.5 seconds, Hop falls back to its own Lagos model, so a plan always comes back.</p><div><b>Traffic cached 5 min per trip</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Web app · Team project (3codedevs) · 2026</p>
+        
+        <h3 id="p3">Hop</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Lagos commuters can't easily tell when to leave, or whether a ride, the BRT or a rental car is the better choice for the hour they travel.</dd></div><div><dt>What I built</dt><dd>With the 3codedevs team, a planner that compares BRT, trains, danfo, keke, ride-hailing and car rental for your trip, and still returns a plan when live traffic data is slow.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Vite</span><span class="chip">MapLibre</span></div><div class="links"><a class="link primary" href="/work/hop">Case study →</a><a class="link" href="https://github.com/3codedevs/Hop" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p4">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Orbit view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/orbit.webp" alt="Orbit: landing page and the product in use" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>React · WebGL</div><span class="wire"><span>R3F</span></span><div class="node"><b>Scene</b>Three.js · shaders</div><span class="wire"><span>every 15s</span></span><div class="node"><b>Live data</b>ISS · NASA EONET</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Sun position</b>worked out from the current UTC time</div></div>
+        <div class="logic-foot"><p>Trade-off: if the ISS or NASA feeds fail, Orbit switches to a simulated orbit and saved events, so the globe never goes empty.</p><div><b>8K NASA Earth textures</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">3D web experience · Live · 2026</p>
+        <p class="status" data-status="https://orbit-orcin-mu-79.vercel.app"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p4">Orbit</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Most space and Earth visuals online are static pictures or heavy apps. I wanted a real, live Earth you can explore in a browser tab, on an ordinary laptop.</dd></div><div><dt>What I built</dt><dd>A WebGL Earth with custom shaders for atmosphere, city lights and clouds, the sun placed by real UTC time, a live ISS tracker, NASA EONET events, an orbiting Moon, landmarks, and Zen and Capture modes.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Three.js</span><span class="chip">React Three Fiber</span></div><div class="links"><a class="link primary" href="/work/orbit">Case study →</a><a class="link" href="https://orbit-orcin-mu-79.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/orbit" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
+    </article><article class="card reveal" data-xr="article.card" aria-labelledby="p5">
+      <div class="card-top">
+        <div class="seg" role="group" aria-label="Naija Sip view">
+          <button type="button" aria-pressed="true" data-view="ui">UI</button>
+          <button type="button" aria-pressed="false" data-view="logic">Logic</button>
+        </div>
+
+      </div>
+      <div class="view ui-view"><div class="shot cover"><img src="img/naija-sip.webp" alt="Naija Sip showing a glass of Zobo with floating hibiscus" loading="lazy" decoding="async" width="1232" height="600"></div></div>
+      <div class="view logic-view">
+        <div class="flow"><div class="node"><b>Browser</b>Phone or computer</div><span class="wire"><span>tap or swipe</span></span><div class="node"><b>JavaScript</b>GSAP animations</div><span class="wire"><span>deployed from GitHub</span></span><div class="node"><b>Vercel</b>static hosting</div></div>
+        <div class="extra"><span class="stem"></span><div class="node"><b>Reduced motion</b>intro skipped, movement calmed</div></div>
+        <div class="logic-foot"><p>Trade-off: no framework and no build step, so the code stays small and easy to read, with GSAP as the only library.</p><div><b>4 drinks, each with its own scene</b>measured</div></div>
+      </div>
+      <div class="card-meta">
+        <p class="kind">Animated website · Live · 2026</p>
+        <p class="status" data-status="https://naija-sip.vercel.app"><i aria-hidden="true"></i><span>Live site</span></p>
+        <h3 id="p5">Naija Sip</h3>
+        <dl class="desc pb"><div><dt>Problem</dt><dd>Local drinks we love are rarely presented with the care that big drink brands get online.</dd></div><div><dt>What I built</dt><dd>A one-page site where each drink takes over the screen with a colour sweep, a splash and its own ingredients. Works with taps, swipes, scrolling and arrow keys, and calms the motion for people who ask for less.</dd></div></dl>
+        <div class="meta-row"><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">GSAP</span></div><div class="links"><a class="link primary" href="https://naija-sip.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a><a class="link" href="https://github.com/davidemmanuel-dev/naija-sip" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+      </div>
+    </article><!--/pre--></div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="sec-head">
+        <h2 id="about-title" class="sec-title" data-xr="h2.sec-title">How I<br>work<span class="dot">.</span></h2>
+        <div class="about-text" data-list="about"><!--pre--><p>I build web products and AI automations for problems I see around me.</p><p>I'm David Emmanuel, a full-stack developer in Ibadan, Nigeria, and a Computer Science student at Miva Open University.</p><p>So far: a lead tracker for small businesses, a study website for Nigerian university students, a private AI assistant on my own server, and a trip planner for Lagos commuters.</p><p>I care about fast pages, real security and tests on every change. I'm looking for remote roles, internships and freelance work with a team.</p><!--/pre--></div>
+      </div>
+      <dl class="stats" data-list="stats" data-xr="dl.stats"><!--pre--><div class="reveal"><dt>Automated tests on UniCommand</dt><dd>1,000+</dd></div><div class="reveal"><dt>Featured builds</dt><dd>6</dd></div><div class="reveal"><dt>Target load time</dt><dd>&lt;1s</dd></div><!--/pre--></dl>
+      <p class="gh-latest" data-gh><i aria-hidden="true"></i><span>Latest work is on GitHub</span> <a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">See GitHub ↗</a></p>
+      <ol class="process" data-list="process" data-xr="ol.process"><!--pre--><li class="reveal"><b>Understand</b><p>Who uses it, what they need, what success looks like.</p></li><li class="reveal"><b>Design</b><p>Sketch, prototype in the browser, test early.</p></li><li class="reveal"><b>Build</b><p>Clean components, accessible by default, fast on cheap phones.</p></li><li class="reveal"><b>Measure</b><p>Ship, watch the numbers, fix what real people hit.</p></li><!--/pre--></ol>
+      <h3 class="sub-title" data-journey>Journey</h3>
+      <ol class="journey" data-list="experience" data-xr="ol.journey"><!--pre--><li class="reveal"><span class="period">2026 — Now</span><b>Designer &amp; developer, LeadMinder<small>leadminder.com.ng</small></b><p>Designed and built a lead-tracking app for small businesses, from the phone-first screens to the database access rules.</p></li><li class="reveal"><span class="period">2026 — Now</span><b>Founder &amp; developer, UniCommand<small>unicommand.com.ng</small></b><p>Designed and built a study website for Nigerian university students, from database security to the AI study tools.</p></li><li class="reveal"><span class="period">2026 — Now</span><b>Builder, Vero<small>Personal AI assistant</small></b><p>Built a self-hosted AI assistant on Claude and local models, with tool approvals, 2FA and an audit log.</p></li><li class="reveal"><span class="period">2026</span><b>Developer, Hop<small>3codedevs (team)</small></b><p>Part of the team building a when-to-leave and ride-or-rent planner for Lagos commuters.</p></li><!--/pre--></ol>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stack-title">
+      <div class="sec-head">
+        <h2 id="stack-title" class="sec-title" data-xr="h2.sec-title">Built with<span class="dot">.</span></h2>
+        <p class="sec-lead">What my projects are built with, and what I'm learning to write by hand right now.</p>
+      </div>
+      <div class="stack" data-list="skills"><!--pre--><div class="stack-row reveal"><h3>Front end</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/html5.svg')" aria-hidden="true"></span>HTML</li><li><span class="sk-ic" style="--i:url('/img/icons/css.svg')" aria-hidden="true"></span>CSS</li><li><span class="sk-ic" style="--i:url('/img/icons/javascript.svg')" aria-hidden="true"></span>JavaScript</li><li><span class="sk-ic" style="--i:url('/img/icons/typescript.svg')" aria-hidden="true"></span>TypeScript</li><li><span class="sk-ic" style="--i:url('/img/icons/react.svg')" aria-hidden="true"></span>React</li><li><span class="sk-ic" style="--i:url('/img/icons/nextdotjs.svg')" aria-hidden="true"></span>Next.js</li><li><span class="sk-ic" style="--i:url('/img/icons/tailwindcss.svg')" aria-hidden="true"></span>Tailwind CSS</li><li><span class="sk-ic" style="--i:url('/img/icons/vite.svg')" aria-hidden="true"></span>Vite</li><li>Three.js</li></ul></div><div class="stack-row reveal"><h3>Back end</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/python.svg')" aria-hidden="true"></span>Python</li><li><span class="sk-ic" style="--i:url('/img/icons/nodedotjs.svg')" aria-hidden="true"></span>Node.js</li><li><span class="sk-ic" style="--i:url('/img/icons/express.svg')" aria-hidden="true"></span>Express.js</li><li><span class="sk-ic" style="--i:url('/img/icons/django.svg')" aria-hidden="true"></span>Django</li><li><span class="sk-ic" style="--i:url('/img/icons/fastapi.svg')" aria-hidden="true"></span>FastAPI</li><li><span class="sk-ic" style="--i:url('/img/icons/postgresql.svg')" aria-hidden="true"></span>PostgreSQL</li><li><span class="sk-ic" style="--i:url('/img/icons/sqlite.svg')" aria-hidden="true"></span>SQLite</li><li><span class="sk-ic" style="--i:url('/img/icons/supabase.svg')" aria-hidden="true"></span>Supabase</li></ul></div><div class="stack-row reveal"><h3>Test &amp; ship</h3><ul><li>Playwright</li><li><span class="sk-ic" style="--i:url('/img/icons/git.svg')" aria-hidden="true"></span>Git &amp; GitHub</li><li><span class="sk-ic" style="--i:url('/img/icons/vercel.svg')" aria-hidden="true"></span>Vercel</li><li><span class="sk-ic" style="--i:url('/img/icons/claude.svg')" aria-hidden="true"></span>Claude Code</li></ul></div><div class="stack-row reveal"><h3>Learning now</h3><ul><li><span class="sk-ic" style="--i:url('/img/icons/html5.svg')" aria-hidden="true"></span>HTML</li><li><span class="sk-ic" style="--i:url('/img/icons/css.svg')" aria-hidden="true"></span>CSS</li><li><span class="sk-ic" style="--i:url('/img/icons/python.svg')" aria-hidden="true"></span>Python</li></ul></div><!--/pre--></div>
+    </section>
+
+    <section class="section words" id="words" aria-labelledby="words-title" hidden>
+      <div class="sec-head">
+        <h2 id="words-title" class="sec-title">Kind<br>words<span class="dot">.</span></h2>
+      </div>
+      <div class="quotes" data-list="testimonials"></div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="sec-title" data-xr="h2.sec-title">Let's build something<span class="dot">.</span></h2>
+      <form class="cform" data-xr="form.cform" data-form novalidate>
+        <p class="say">Hi David, I'm <span class="fill"><input name="name" aria-label="Your name" placeholder="your name" autocomplete="name" required maxlength="80">.</span></p>
+        <p class="say">I'd like to talk about <textarea name="message" rows="1" aria-label="Your message" placeholder="a role or a project" required maxlength="3000"></textarea></p>
+        <p class="say">Write back to me at <span class="fill"><input name="email" type="email" aria-label="Your email" placeholder="you@email.com" autocomplete="email" required maxlength="120">.</span></p>
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cf-foot"><button class="btn primary cf-send" type="submit">Send message</button><p class="cform-status" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="reach">
+        <p class="sec-lead">Prefer email? Write to <a class="mail" href="mailto:jordandavid1812@gmail.com" aria-label="jordandavid1812@gmail.com"><span class="mail-t">jordandavid1812@gmail.com</span></a> <span class="keys">Press <kbd>⌘K</kbd> (<kbd>Ctrl K</kbd>) to copy it.</span></p>
+        <ul class="reach-links" data-list="reach"><!--pre--><li><a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://www.linkedin.com/in/david-emmanuel-dev" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.instagram.com/sir.jor_dan" target="_blank" rel="noopener">Instagram</a></li><li><a href="/david-emmanuel-cv.pdf" target="_blank" rel="noopener">Download CV</a></li><!--/pre--></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="big-name reveal" aria-hidden="true">David Emmanuel<span class="dot">.</span></p>
+    <span>© <span data-bind="year"><!--pre-->2026<!--/pre--></span> <span data-bind="name"><!--pre-->David Emmanuel<!--/pre--></span></span>
+    <span class="foot-links"><a href="mailto:jordandavid1812@gmail.com">Email</a><a href="https://github.com/davidemmanuel-dev" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/david-emmanuel-dev" target="_blank" rel="noopener">LinkedIn</a></span>
+    <span>Ibadan, Nigeria · <span data-clock>GMT+1</span></span>
+    <span>Hand-built. No framework. Press <kbd>X</kbd> for X-ray.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="palette" aria-label="Command menu">
+    <div class="pal-in">
+      <span aria-hidden="true">⌘</span>
+      <input type="text" placeholder="Type a command…" aria-label="Search commands" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off">
+      <button class="esc" type="button" data-close-palette>Esc</button>
+    </div>
+    <ul id="pal-list" class="pal-list" role="listbox" aria-label="Commands"></ul>
+    <p class="pal-empty" hidden>No command matches. Try “email”.</p>
+  </dialog>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <button class="ask-fab" type="button" data-ask-open aria-haspopup="dialog" aria-controls="ask" aria-label="Ask about me"><span class="eyes" aria-hidden="true"><i></i><i></i></span><span>Ask<span class="ask-more"> about me</span></span></button>
+  <dialog class="ask" id="ask" aria-labelledby="ask-title">
+    <div class="ask-head">
+      <div><p id="ask-title" class="ask-title">Ask about David</p><p class="ask-sub">AI answers from this portfolio only · questions are processed by Google Gemini</p></div>
+      <button class="esc" type="button" data-ask-close aria-label="Close">Esc</button>
+    </div>
+    <div class="ask-log" data-ask-log aria-live="polite">
+      <p class="ask-msg bot">Hi! Ask me anything about David's projects, skills or availability.</p>
+      <div class="ask-chips" data-ask-chips>
+        <button type="button">What has he built?</button>
+        <button type="button">Is he open to internships?</button>
+        <button type="button">What's his strongest skill?</button>
+        <button type="button">How does UniCommand keep data private?</button>
+      </div>
+    </div>
+    <form class="ask-form" data-ask-form>
+      <label class="sr" for="ask-q">Your question</label>
+      <input id="ask-q" name="q" maxlength="300" autocomplete="off" placeholder="Type a question…" required>
+      <button class="ask-send" type="submit" aria-label="Send">→</button>
+    </form>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
 </html>
