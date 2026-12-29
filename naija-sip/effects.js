@@ -6,8 +6,8 @@ const millet =
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">' +
       '<radialGradient id="g" cx=".35" cy=".3" r=".8">' +
-      '<stop offset="0" stop-color="#fff0b8"/><stop offset=".55" stop-color="#e0a92e"/>' +
-      '<stop offset="1" stop-color="#8a5a0c"/></radialGradient>' +
+      '<stop offset="0" stop-color="#e8d9b5"/><stop offset=".55" stop-color="#a8895c"/>' +
+      '<stop offset="1" stop-color="#5c4526"/></radialGradient>' +
       '<ellipse cx="20" cy="20" rx="18" ry="15" fill="url(#g)"/></svg>',
   );
 
@@ -15,7 +15,7 @@ const millet =
 const ingredients = [
   ["pod-1.webp", "pod-2.webp", "leaf.webp", "pod-3.webp"], // Zobo
   ["lime.webp", "cucumber.webp"], // Chapman
-  [millet], // Kunu
+  ["ginger.webp", millet, millet], // Kunu
   ["nut-1.webp", "nut-2.webp", "nut-3.webp", "nut-4.webp"], // Tigernut
 ];
 
