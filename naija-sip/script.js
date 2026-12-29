@@ -1,3 +1,4 @@
+// 1. The drinks
 const drinks = [
   {
     name: "Zobo",
@@ -29,18 +30,32 @@ const drinks = [
   },
 ];
 
+// 2. What we need to remember
+var current = 0; // which drink is showing
+var busy = false; // true while a drink is changing
+
+// 3. Show one drink
 function showDrink(number) {
   const drink = drinks[number];
   current = number;
 
+  // change the words and colours
+  document.querySelector("h1").textContent = drink.name;
+  document.querySelector("p").textContent = drink.line;
+  document.body.style.background = drink.bg;
+  document.body.style.color = drink.text;
+  document.querySelector(".drink").style.background = drink.liquid;
+  document.querySelector(".glass").style.borderColor = drink.text;
+  gsap.set(".leaf", { background: drink.liquid });
+  fitName();
+
+  // animate
   gsap.fromTo("h1", { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 });
   gsap.fromTo(
     "p",
     { y: 30, opacity: 0 },
     { y: 0, opacity: 1, duration: 0.6, delay: 0.2 },
   );
-  document.querySelector("h1").style.fontSize =
-    "min(" + 170 / drink.name.length + "vw, 48vh)";
   gsap.fromTo(
     ".drink",
     { height: "0%" },
@@ -51,17 +66,29 @@ function showDrink(number) {
     { rotation: -10 },
     { rotation: 0, duration: 1, ease: "elastic.out(1, 0.4)" },
   );
-
-  document.body.style.background = drink.bg;
-  document.body.style.color = drink.text;
-  document.querySelector("h1").textContent = drink.name;
-  document.querySelector("p").textContent = drink.line;
-  document.querySelector(".drink").style.background = drink.liquid;
-  document.querySelector(".glass").style.borderColor = drink.text;
-
-  gsap.set(".leaf", { background: drink.liquid });
 }
+
+// 4. Squeeze long names so they fit the screen
+function fitName() {
+  const title = document.querySelector("h1");
+  const space = window.innerWidth * 0.92;
+  const squeeze = Math.min(1, space / title.offsetWidth);
+  gsap.set(title, { scaleX: squeeze });
+}
+
+// 5. Go to the next (1) or previous (-1) drink
+function change(step) {
+  if (busy) return;
+  busy = true;
+  showDrink((current + step + drinks.length) % drinks.length);
+  gsap.delayedCall(1.2, () => (busy = false));
+}
+
+// 6. Start everything
 showDrink(0);
+document.fonts.ready.then(fitName);
+window.addEventListener("resize", fitName);
+
 gsap.to(".leaf", {
   y: 30,
   rotation: 40,
@@ -69,18 +96,8 @@ gsap.to(".leaf", {
   ease: "sine.inOut",
   stagger: { each: 0.4, repeat: -1, yoyo: true },
 });
-var current = 0;
-var busy = false;
 
-function change(step) {
-  if (busy) return;
-  busy = true;
-
-  showDrink((current + step + drinks.length) % drinks.length);
-
-  gsap.delayedCall(1.2, () => (busy = false));
-}
-
+// 7. Scroll and swipe
 gsap.registerPlugin(Observer);
 
 Observer.create({

@@ -127,3 +127,12 @@ body,
     height: 24px;
   }
 }
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  white-space: nowrap;
+}
